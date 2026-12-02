@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -5,251 +6,759 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="assets/css/style.css">
-    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
     <link rel="icon" href="./assets/img/img1.png" type="image/png">
+
     <title>Território do Encontro - Extensão IFSP SJC</title>
+
+    <!-- CSS DA RETROSPECTIVA -->
+    <style>
+
+        .retrospectiva {
+            padding: 90px 0;
+            background: #f8f9f5;
+        }
+
+        .retrospectiva-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .retrospectiva-cabecalho {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .retrospectiva-label {
+            color: #648b63;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .retrospectiva-titulo {
+            font-size: 38px;
+            color: #253b2b;
+            margin-bottom: 15px;
+        }
+
+        .retrospectiva-subtitulo {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .retrospectiva-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .retrospectiva-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            transition: .3s;
+            min-width: 0;
+        }
+
+        .retrospectiva-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 22px rgba(0,0,0,.13);
+        }
+
+        .retrospectiva-card > img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .retrospectiva-info {
+            padding: 22px;
+        }
+
+        .retrospectiva-info span {
+            color: #72946b;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .retrospectiva-info h2 {
+            color: #263b2c;
+            font-size: 19px;
+            line-height: 1.4;
+            margin-top: 10px;
+        }
+
+        /* CARTÃO DOS JORNAIS */
+
+        .retrospectiva-jornal {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #edf3e9;
+            min-height: 340px;
+        }
+
+        .jornal-icone {
+            text-align: center;
+            padding: 25px 20px 0;
+        }
+
+        .jornal-icone i {
+            font-size: 65px;
+            color: #648b63;
+        }
+
+        .retrospectiva-jornal .retrospectiva-info p {
+            color: #555;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .links-jornais {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .links-jornais a {
+            display: block;
+            color: #527c50;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 10px 12px;
+            border: 1px solid #b9cbb2;
+            border-radius: 8px;
+            transition: .3s;
+        }
+
+        .links-jornais a:hover {
+            background: #648b63;
+            color: white;
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 900px) {
+            .retrospectiva-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .retrospectiva-titulo {
+                font-size: 32px;
+            }
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 600px) {
+            .retrospectiva {
+                padding: 60px 0;
+            }
+
+            .retrospectiva-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .retrospectiva-card > img {
+                height: 230px;
+            }
+
+            .retrospectiva-titulo {
+                font-size: 28px;
+            }
+
+            .retrospectiva-subtitulo {
+                font-size: 14px;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
-    <header>
-        <nav class="navbar">
-            
-            <div class="container nav-wrapper">
-                <img src="./assets/img/logo1.png" alt="Logo Green Wave" id="logo"/>
-                <div class="menu-wrapper">
-                     <ul class="menu">
-                        <li class="menu-item"><a href="#home" class="menu-link">Projeto</a></li>
-                        <li class="menu-item"><a href="#objetivo" class="menu-link">Objetivos</a></li>
-                        <li class="menu-item"><a href="#coefficient" class="menu-link">Sobre nós</a></li>
-                        <li class="menu-item"><a href="#infrastructure" class="menu-link">Participações</a></li>
-                        <li class="menu-item"><a href="#impact" class="menu-link">ODS</a></li>
-                    </ul>
-                </div>
-                <div class="menu-toggle bx bxs-grid-alt">
-                </div>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="container nav-wrapper">
+
+            <img src="./assets/img/logo1.png" alt="Logo Território do Encontro" id="logo">
+
+            <div class="menu-wrapper">
+
+                <ul class="menu">
+
+                    <li class="menu-item">
+                        <a href="#home" class="menu-link">Projeto</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="#objetivo" class="menu-link">Objetivos</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="#coefficient" class="menu-link">Sobre nós</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="#infrastructure" class="menu-link">Participações</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="#impact" class="menu-link">ODS</a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="#retrospectiva" class="menu-link">Retrospectiva</a>
+                    </li>
+
+                </ul>
+
             </div>
-        </nav>
-   <!-- Home Section -->
-   <section class="home" id="home">
-    <div class="container home-wrapper">
-        <div class="content-left" data-aos="fade-right">
-            <h1 class="heading">Quando a aprendizagem <span>floresce</span> no chão em que se vive, a matemática deixa de ser número e se torna <span>caminho</span> para compreender o mundo.</h1>
-            <p class="subheading">Projeto de extensão Território do Encontro, fundamentado na Educação Libertadora de Paulo Freire, na Matemática Crítica de Ole Skovsmose e na Geografia Humanista de Yi-Fu Tuan, articulando saberes que valorizam o diálogo, a vivência e a compreensão do território como espaço de aprendizagem.</p>
-            <div class="box-wrapper">
-                <div class="box"></div>
-                <div class="box"></div>
-            </div>
+
+            <div class="menu-toggle bx bxs-grid-alt"></div>
+
         </div>
-        <div class="content-right" data-aos="fade-left">
-            <div class="img-wrapper">
-                <img src="assets/img/img1.png" alt="">
+
+    </nav>
+
+    <!-- HOME -->
+
+    <section class="home" id="home">
+
+        <div class="container home-wrapper">
+
+            <div class="content-left" data-aos="fade-right">
+
+                <h1 class="heading">
+                    Quando a aprendizagem <span>floresce</span> no chão em que se vive,
+                    a matemática deixa de ser número e se torna
+                    <span>caminho</span> para compreender o mundo.
+                </h1>
+
+                <p class="subheading">
+                    Projeto de extensão Território do Encontro, fundamentado na Educação
+                    Libertadora de Paulo Freire, na Matemática Crítica de Ole Skovsmose
+                    e na Geografia Humanista de Yi-Fu Tuan, articulando saberes que
+                    valorizam o diálogo, a vivência e a compreensão do território
+                    como espaço de aprendizagem.
+                </p>
+
+                <div class="box-wrapper">
+                    <div class="box"></div>
+                    <div class="box"></div>
+                </div>
+
             </div>
+
+            <div class="content-right" data-aos="fade-left">
+
+                <div class="img-wrapper">
+                    <img src="assets/img/img1.png" alt="">
+                </div>
+
+            </div>
+
         </div>
-    </div>
-</section>
+
+    </section>
+
 </header>
 
+<!-- OBJETIVOS -->
 
-    <!-- Service Start -->
-     
-    <section class="objetivo" id="objetivo">
-        <div class="container service-wrapper">
-            <div class="row1">
-                <p class="label-service">Território do Encontro</p>
-                <h1 class="heading-service">Objetivos</h1>
-                <p class="subheading-service">Nosso projeto de extensão tem como objetivos:</p>
-            </div>
-            <div class="row2" data-aos="fade-up">
-                <div class="box-service">
-                    <img class="icon" src="./assets/img/message.png">
-                    <h3>Diálogo</h3>
-                    <p>Promover o diálogo entre universidade, escola e comunidade, fortalecendo a troca de saberes e experiências.</p>
-                </div>
-                <div class="box-service">
-                    <img class="icon" src="./assets/img/world-map.png">
-                    <h3>Território</h3>
-                    <p>Valorizar o território e as vivências locais como base para a construção crítica do conhecimento.</p>
+<section class="objetivo" id="objetivo">
 
-                </div>
-                <div class="box-service">
-                    <img class="icon" src="./assets/img/assistencia-social.png">
-                    <h3>Consciência</h3>
-                    <p>Desenvolver o senso de pertencimento e a leitura crítica do espaço vivido, estimulando a consciência social.</p>
-                </div>
-                <div class="box-service">
-                    <img class="icon" src="./assets/img/inovacao.png">
-                    <h3>Mudanças</h3>
-                    <p>Incentivar práticas voltadas à justiça social, acessibilidade e sustentabilidade, por meio de metodologias ativas e participação coletiva.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Service End -->
- <!-- Banner2 -->
-   <!--
-<section class="service" id="benefits">
-    <div class="container banner2-wrapper">
-        <div class="content-banner2">
-            <h1 class="heading">Como a Energia Solar Pode Transformar o Seu Dia a Dia</h1>
-            <p class="subheading">Descubra os benefícios:</p>
-            <ul class="disc">
-                <li>💡Redução de Custos: A energia solar pode reduzir sua conta de luz, proporcionando economia significativa a longo prazo.</li>
-                <br>
-                <li>🌍Sustentabilidade: Ao usar energia solar, você contribui para a redução das emissões de carbono e ajuda a preservar o meio ambiente.</li>
-                <br>
-                <li>🔋Independência Energética: Gerar sua própria eletricidade significa menos dependência das redes elétricas e maior resiliência em tempos de crise.</li>
-                <br>    
-                <li>🏡Valorização do Imóvel: Instalar painéis solares pode aumentar o valor da sua propriedade, tornando-a mais atraente para futuros compradores.</li>
-            </ul>
-        </div>
-    </div>
-</section>
--->
+    <div class="container service-wrapper">
 
-    <!-- Statistk start -->
-        <section class="statistik" id="coefficient">
-        <div class="container statistik-wrapper">
-            <div class="content-img" data-aos="fade-right">
-                <img src="assets/img/alunos.jpeg" alt="Placas" id="img2">
-            </div>
-            <div class="content-statis" data-aos="fade-left">
-                <p class="label-statis">Território do Encontro</p>
-                <h1 class="heading-statis">Quem nós somos</h1>
-                <p class="subheading-statis">Nosso grupo de extensão é formado por estudantes do curso de Licenciatura em Matemática do Instituto Federal de São Paulo (IFSP) – Campus São José dos Campos, em colaboração com a docente Kelem Fabiana Gubolin Zapparoli, e comprometidos com a promoção do conhecimento, o diálogo com a comunidade e a valorização da aprendizagem em diferentes contextos. O projeto, anteriormente denominado Extensão Pitagórica, passou a se chamar Território do Encontro, incorporando também novas propostas e perspectivas de atuação.</p>
-                <p class="subheading-statis">Somos compostos por:</p>
-                <div class="angka-wrapper">
-                    <div class="box-angka">
-                        <h1>17 alunos</h1>
-                        <p>e 1 docente</p>
-                    </div>
-                    <div class="box-angka">
-                        <h1>Matemática Crítica</h1>
-                        <p>Geografia Humanista</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-    <!-- statistik end -->
- <!-- Produk start -->
- <section class="produk" id="infrastructure">
-    <div class="container produk-wrapper">
         <div class="row1">
+
+            <p class="label-service">Território do Encontro</p>
+
+            <h1 class="heading-service">Objetivos</h1>
+
+            <p class="subheading-service">
+                Nosso projeto de extensão tem como objetivos:
+            </p>
+
+        </div>
+
+        <div class="row2" data-aos="fade-up">
+
+            <div class="box-service">
+                <img class="icon" src="./assets/img/message.png" alt="">
+                <h3>Diálogo</h3>
+                <p>
+                    Promover o diálogo entre universidade, escola e comunidade,
+                    fortalecendo a troca de saberes e experiências.
+                </p>
+            </div>
+
+            <div class="box-service">
+                <img class="icon" src="./assets/img/world-map.png" alt="">
+                <h3>Território</h3>
+                <p>
+                    Valorizar o território e as vivências locais como base para
+                    a construção crítica do conhecimento.
+                </p>
+            </div>
+
+            <div class="box-service">
+                <img class="icon" src="./assets/img/assistencia-social.png" alt="">
+                <h3>Consciência</h3>
+                <p>
+                    Desenvolver o senso de pertencimento e a leitura crítica
+                    do espaço vivido, estimulando a consciência social.
+                </p>
+            </div>
+
+            <div class="box-service">
+                <img class="icon" src="./assets/img/inovacao.png" alt="">
+                <h3>Mudanças</h3>
+                <p>
+                    Incentivar práticas voltadas à justiça social, acessibilidade
+                    e sustentabilidade, por meio de metodologias ativas
+                    e participação coletiva.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUEM SOMOS -->
+
+<section class="statistik" id="coefficient">
+
+    <div class="container statistik-wrapper">
+
+        <div class="content-img" data-aos="fade-right">
+            <img src="assets/img/alunos.jpeg" alt="Alunos" id="img2">
+        </div>
+
+        <div class="content-statis" data-aos="fade-left">
+
+            <p class="label-statis">Território do Encontro</p>
+
+            <h1 class="heading-statis">Quem nós somos</h1>
+
+            <p class="subheading-statis">
+                Nosso grupo de extensão é formado por estudantes do curso de
+                Licenciatura em Matemática do Instituto Federal de São Paulo (IFSP)
+                – Campus São José dos Campos, em colaboração com a docente Kelem
+                Fabiana Gubolin Zapparoli, e comprometidos com a promoção do
+                conhecimento, o diálogo com a comunidade e a valorização da
+                aprendizagem em diferentes contextos. O projeto, anteriormente
+                denominado Extensão Pitagórica, passou a se chamar Território do
+                Encontro, incorporando também novas propostas e perspectivas de atuação.
+            </p>
+
+            <p class="subheading-statis">Somos compostos por:</p>
+
+            <div class="angka-wrapper">
+
+                <div class="box-angka">
+                    <h1>17 alunos</h1>
+                    <p>e 1 docente</p>
+                </div>
+
+                <div class="box-angka">
+                    <h1>Matemática Crítica</h1>
+                    <p>Geografia Humanista</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ATIVIDADES REALIZADAS -->
+
+<section class="produk" id="infrastructure">
+
+    <div class="container produk-wrapper">
+
+        <div class="row1">
+
             <div class="title-produk" data-aos="fade-right">
                 <p class="label-produk">Território do Encontro</p>
                 <h1 class="heading-produk">Atividades realizadas</h1>
             </div>
+
             <div class="toggle-slider" data-aos="fade-left">
-                <i class='bx bxs-chevron-left-circle'></i>
-                <i class='bx bxs-chevron-right-circle'></i>
+                <i class="bx bxs-chevron-left-circle"></i>
+                <i class="bx bxs-chevron-right-circle"></i>
             </div>
+
         </div>
+
         <div class="row2">
-            <!-- Swiper -->
+
             <div class="swiper mySwiper">
+
                 <div class="swiper-wrapper">
+
                     <div class="swiper-slide card-produk">
-                        <img src="assets/img/ecomuseu.jpeg" class="imgcomponentes" alt="">
+
+                        <img src="assets/img/ecomuseu.jpeg" class="imgcomponentes" alt="Ecomuseu">
+
                         <div class="detail-produk">
-                            <div class="kategori">
-                            </div>
+
+                            <div class="kategori"></div>
+
                             <div class="title-card">
                                 <h1>Ecomuseu</h1>
                             </div>
+
                             <div class="review">
-                                <div class="star">
-                                
-                                </div>
-                               
+                                <div class="star"></div>
                             </div>
+
                             <div class="body-card">
-                                <p>No mês de abril de 2026, realizamos uma visita ao Ecomuseu dos Campos de São José, proporcionando uma experiência enriquecedora de aprendizado fora da sala de aula.</p>
+                                <p>
+                                    No mês de abril de 2026, realizamos uma visita ao
+                                    Ecomuseu dos Campos de São José, proporcionando
+                                    uma experiência enriquecedora de aprendizado
+                                    fora da sala de aula.
+                                </p>
                             </div>
+
                         </div>
+
                     </div>
+
                     <div class="swiper-slide card-produk">
-                        <img src="assets/img/odsconferencia.jpeg" class="imgcomponentes" alt="">
+
+                        <img src="assets/img/odsconferencia.jpeg" class="imgcomponentes" alt="Conferência ODS">
+
                         <div class="detail-produk">
-                            <div class="kategori">
-                            </div>
+
+                            <div class="kategori"></div>
+
                             <div class="title-card">
                                 <h1>Conferência ODS</h1>
                             </div>
+
                             <div class="review">
-                                <div class="star">
-                                </div>
+                                <div class="star"></div>
                             </div>
+
                             <div class="body-card">
-                                <p>Participamos da 1ª Conferência Livre dos ODS em São José dos Campos, um momento importante de diálogo, troca de experiências e reflexão sobre os Objetivos de Desenvolvimento Sustentável.</p>
+                                <p>
+                                    Participamos da 1ª Conferência Livre dos ODS em
+                                    São José dos Campos, um momento importante de
+                                    diálogo, troca de experiências e reflexão sobre
+                                    os Objetivos de Desenvolvimento Sustentável.
+                                </p>
                             </div>
+
                         </div>
+
                     </div>
+
                     <div class="swiper-slide card-produk">
-                        <img src="assets/img/feira.jpeg" class="imgcomponentes" alt="">
+
+                        <img src="assets/img/feira.jpeg" class="imgcomponentes" alt="Feira">
+
                         <div class="detail-produk">
-                            <div class="kategori">
-                            </div>
+
+                            <div class="kategori"></div>
+
                             <div class="title-card">
                                 <h1>Feira Experimentação do Conhecimento</h1>
                             </div>
+
                             <div class="review">
-                                <div class="star">
-                                    
-                                </div>
-                               
+                                <div class="star"></div>
                             </div>
+
                             <div class="body-card">
-                                <p>Participamos da Feira Experimentação do Conhecimento 2025, realizada no Instituto Federal de São Paulo (IFSP), campus São José dos Campos.</p>
+                                <p>
+                                    Participamos da Feira Experimentação do
+                                    Conhecimento 2025, realizada no Instituto
+                                    Federal de São Paulo (IFSP), campus São José
+                                    dos Campos.
+                                </p>
                             </div>
-                            
+
                         </div>
+
                     </div>
+
                     <div class="swiper-slide card-produk">
-                        <img src="assets/img/afro.jpeg" class="imgcomponentes" alt="">
+
+                        <img src="assets/img/afro.jpeg" class="imgcomponentes" alt="Educação antirracista">
+
                         <div class="detail-produk">
-                            <div class="kategori">
-                            </div>
+
+                            <div class="kategori"></div>
+
                             <div class="title-card">
                                 <h1>Educação Antirracista</h1>
                             </div>
+
                             <div class="review">
-                                <div class="star">
-                                   
-                                </div>
-                               
+                                <div class="star"></div>
                             </div>
+
                             <div class="body-card">
-                                <p>Prática de Educação Antirracista, elaborada por alunos de graduação e aplicada para alunos da Escola Estadual Chico Triste. A atividade teve como objetivo promover a reflexão crítica sobre o racismo</p>
+                                <p>
+                                    Prática de Educação Antirracista, elaborada
+                                    por alunos de graduação e aplicada para alunos
+                                    da Escola Estadual Chico Triste. A atividade
+                                    teve como objetivo promover a reflexão crítica
+                                    sobre o racismo.
+                                </p>
                             </div>
+
                         </div>
+
                     </div>
+
                     <div class="swiper-slide card-produk">
-                        <img src="assets/img/palestra.jpeg" class="imgcomponentes">
+
+                        <img src="assets/img/palestra.jpeg" class="imgcomponentes" alt="Feira Experimentação">
+
                         <div class="detail-produk">
-                            <div class="kategori">
-                            </div>
+
+                            <div class="kategori"></div>
+
                             <div class="title-card">
-                                <h1>I Feira Experimentação do conhecimento</h1>
+                                <h1>I Feira Experimentação do Conhecimento</h1>
                             </div>
+
                             <div class="review">
-                                <div class="star">
-                                </div>
+                                <div class="star"></div>
                             </div>
+
                             <div class="body-card">
-                                <p>Participação na I Feira ExperimentAção do Conhecimento, realizada em 2024, que proporcionou um espaço de integração, troca de saberes e divulgação de práticas educativas.</p>
+                                <p>
+                                    Participação na I Feira ExperimentAção do
+                                    Conhecimento, realizada em 2024, que
+                                    proporcionou um espaço de integração,
+                                    troca de saberes e divulgação de práticas educativas.
+                                </p>
                             </div>
+
                         </div>
+
                     </div>
-                        </div>
-                    </div>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
+</section>
+
+<!-- RETROSPECTIVA 2026 -->
+
+<section class="retrospectiva" id="retrospectiva">
+
+    <div class="retrospectiva-container">
+
+        <div class="retrospectiva-cabecalho">
+
+            <p class="retrospectiva-label">Território do Encontro</p>
+
+            <h1 class="retrospectiva-titulo">
+                Nossa trajetória em 2026
+            </h1>
+
+            <p class="retrospectiva-subtitulo">
+                Um ano de encontros, descobertas, experiências e aprendizagens
+                construídas no território.
+            </p>
+
+        </div>
+
+        <div class="retrospectiva-grid">
+
+            <!-- 1 - ECOMUSEU -->
+
+            <article class="retrospectiva-card">
+
+                <img src="assets/img/foto-ecomuseu.jpeg" alt="Visita ao Ecomuseu">
+
+                <div class="retrospectiva-info">
+                    <span>MARÇO · 2026</span>
+                    <h2>Visita ao Ecomuseu</h2>
+                </div>
+
+            </article>
+
+            <!-- 2 - CONFERÊNCIA ODS -->
+
+            <article class="retrospectiva-card">
+
+                <img src="assets/img/foto-conferencia.jpeg" alt="Conferência ODS">
+
+                <div class="retrospectiva-info">
+                    <span>MARÇO · 2026</span>
+                    <h2>Conferência ODS</h2>
+                </div>
+
+            </article>
+
+            <!-- 3 - JARDIM DA GRANJA -->
+
+            <article class="retrospectiva-card">
+
+                <img src="assets/img/foto-jardim.jpeg" alt="Visita ao Jardim da Granja">
+
+                <div class="retrospectiva-info">
+                    <span>ABRIL · 2026</span>
+                    <h2>Visita ao Jardim da Granja</h2>
+                </div>
+
+            </article>
+
+            <!-- 4 - SEMANA DA DIVERSIDADE -->
+
+            <article class="retrospectiva-card">
+
+                <img src="assets/img/foto-vicentina.jpeg" alt="Semana da Diversidade no Parque Vicentina Aranha">
+
+                <div class="retrospectiva-info">
+                    <span>MAIO · 2026</span>
+                    <h2>Semana da Diversidade – Parque Vicentina Aranha</h2>
+                </div>
+
+            </article>
+
+            <!-- 5 - ARRAIÁ DA MATEMÁTICA -->
+
+            <article class="retrospectiva-card">
+
+                <img src="assets/img/foto-arraia.jpeg" alt="Arraiá da Matemática">
+
+                <div class="retrospectiva-info">
+                    <span>JUNHO · 2026</span>
+                    <h2>Arraiá da Matemática</h2>
+                </div>
+
+            </article>
+
+            <!-- 6 - EUGÊNIO DE MELO -->
+
+            <article class="retrospectiva-card">
+
+                <img src="assets/img/foto-eugenio.jpeg" alt="Visita ao bairro Eugênio de Melo">
+
+                <div class="retrospectiva-info">
+                    <span>SETEMBRO · 2026</span>
+                    <h2>Visita ao bairro Eugênio de Melo</h2>
+                </div>
+
+            </article>
+
+            <!-- 7 - COLÉGIO EMBRAER -->
+
+            <article class="retrospectiva-card">
+
+                <img src="assets/img/foto-embraer.jpeg" alt="Visita ao Colégio Embraer">
+
+                <div class="retrospectiva-info">
+                    <span>SETEMBRO · 2026</span>
+                    <h2>Visita ao Colégio Embraer</h2>
+                </div>
+
+            </article>
+
+            <!-- 8 - PRODUÇÃO DOS JORNAIS -->
+
+            <article class="retrospectiva-card retrospectiva-jornal">
+
+                <div class="jornal-icone">
+                    <i class="bx bx-news" aria-hidden="true"></i>
+                </div>
+
+                <div class="retrospectiva-info">
+
+                    <span>SETEMBRO A DEZEMBRO · 2026</span>
+
+                    <h2>Produção dos jornais Território do Encontro</h2>
+
+                    <p>Confira nossas edições:</p>
+
+                    <div class="links-jornais">
+
+                        <a href="INSIRA_AQUI_O_LINK_DA_EDICAO_1" target="_blank" rel="noopener noreferrer">
+                            Acessar jornal 1
+                            <i class="bx bx-link-external"></i>
+                        </a>
+
+                        <a href="INSIRA_AQUI_O_LINK_DA_EDICAO_2" target="_blank" rel="noopener noreferrer">
+                            Acessar jornal 2
+                            <i class="bx bx-link-external"></i>
+                        </a>
+
+                        <a href="INSIRA_AQUI_O_LINK_DA_EDICAO_3" target="_blank" rel="noopener noreferrer">
+                            Acessar jornal 3
+                            <i class="bx bx-link-external"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- 9 - OFICINA DE PIPAS -->
+
+            <article class="retrospectiva-card">
+
+                <img src="assets/img/foto-pipas.jpeg" alt="Oficina de Pipas">
+
+                <div class="retrospectiva-info">
+                    <span>OUTUBRO · 2026</span>
+                    <h2>Oficina de Pipas</h2>
+                </div>
+
+            </article>
+
+            <!-- 10 - CONSCIÊNCIA NEGRA -->
+
+            <article class="retrospectiva-card">
+
+                <img src="assets/img/foto-consciencia-negra.jpeg" alt="Atividades sobre Consciência Negra">
+
+                <div class="retrospectiva-info">
+                    <span>NOVEMBRO · 2026</span>
+                    <h2>Atividades sobre Consciência Negra</h2>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
 </section>
 
 <!-- VISITA A EUGÊNIO DE MELO -->
@@ -258,7 +767,6 @@
 
     <div class="visita-eugenio-container">
 
-        <!-- TEXTO -->
         <div class="visita-eugenio-content" data-aos="fade-right">
 
             <p class="visita-eugenio-label">
@@ -303,8 +811,8 @@
 
         </div>
 
+        <!-- CARROSSEL DE FOTOS -->
 
-        <!-- CARROSSEL -->
         <div class="visita-eugenio-carousel" data-aos="fade-left">
 
             <div class="swiper visita-eugenio-swiper">
@@ -312,58 +820,51 @@
                 <div class="swiper-wrapper">
 
                     <div class="swiper-slide">
-                        <img
-                            src="assets/img/biblioteca1.jpeg">
+                        <img src="assets/img/biblioteca1.jpeg" alt="Biblioteca">
                     </div>
 
                     <div class="swiper-slide">
-                        <img
-                            src="assets/img/biblioteca2.jpeg">
+                        <img src="assets/img/biblioteca2.jpeg" alt="Biblioteca">
                     </div>
 
                     <div class="swiper-slide">
-                        <img
-                            src="assets/img/biblioteca3.jpeg">
+                        <img src="assets/img/biblioteca3.jpeg" alt="Biblioteca">
                     </div>
 
                     <div class="swiper-slide">
-                        <img
-                            src="assets/img/tropeiro1.jpeg">
+                        <img src="assets/img/tropeiro1.jpeg" alt="Casa de Cultura">
                     </div>
 
                     <div class="swiper-slide">
-                        <img
-                            src="assets/img/tropeiro2.jpeg">
+                        <img src="assets/img/tropeiro2.jpeg" alt="Casa de Cultura">
                     </div>
+
                     <div class="swiper-slide">
-                        <img
-                            src="assets/img/tropeiro3.jpeg">
+                        <img src="assets/img/tropeiro3.jpeg" alt="Casa de Cultura">
                     </div>
+
                     <div class="swiper-slide">
-                        <img
-                            src="assets/img/armazem1.jpeg">
+                        <img src="assets/img/armazem1.jpeg" alt="Armazém">
                     </div>
+
                     <div class="swiper-slide">
-                        <img
-                            src="assets/img/armazem2.jpeg">
+                        <img src="assets/img/armazem2.jpeg" alt="Armazém">
                     </div>
+
                     <div class="swiper-slide">
-                        <img
-                            src="assets/img/estaao1.jpeg">
+                        <img src="assets/img/estaao1.jpeg" alt="Estação ferroviária">
                     </div>
+
                 </div>
 
-                <!-- SETA ESQUERDA -->
                 <div class="visita-eugenio-prev">
-                    <i class='bx bx-chevron-left'></i>
+                    <i class="bx bx-chevron-left"></i>
                 </div>
 
-                <!-- SETA DIREITA -->
                 <div class="visita-eugenio-next">
-                    <i class='bx bx-chevron-right'></i>
+                    <i class="bx bx-chevron-right"></i>
                 </div>
 
-                <!-- BOLINHAS -->
                 <div class="swiper-pagination visita-eugenio-pagination"></div>
 
             </div>
@@ -373,109 +874,151 @@
     </div>
 
 </section>
-    <!-- TESTI START -->
-    <section class="testi" id="impact">
-        <div class="container testi-wrapper">
-            <div class="col-heading" data-aos="fade-right">
-                <p class="label-testi">Território do Encontro</p>
-                <h1 class="heading-testi">Selo ODS</h1>
-                <p class="subheading-testi">O grupo do projeto de extensão Território do Encontro possui o selo ODS, que está relacionado aos Objetivos de Desenvolvimento Sustentável da ONU. Esses objetivos são um conjunto de metas globais criadas para promover um mundo mais justo, sustentável e com melhor qualidade de vida para todos.</p>
-                <p class="subheading-testi">Nosso projeto busca se adequar e contribuir principalmente com o ODS 4, que visa garantir uma educação de qualidade, inclusiva e acessível, e com o ODS 10, que tem como foco a redução das desigualdades sociais.</p>
-            </div>
-           <div class="col-slider-testi" data-aos="fade-left">
-    <!-- Swiper -->
-<div class="col-slider-testi" data-aos="fade-left">
-    <div class="swiper mySwiperTesti">
-        <div class="swiper-wrapper">
 
-            <div class="swiper-slide card-testi" style="display:flex; justify-content:center; align-items:center; height:250px;">
-                <img src="assets/img/seloods.svg" alt="" style="width:180px; height:180px; object-fit:contain;">
-            </div>
+<!-- SELO ODS -->
 
-            <div class="swiper-slide card-testi" style="display:flex; justify-content:center; align-items:center; height:250px;">
-                <img src="assets/img/ods4.png" alt="" style="width:180px; height:180px; object-fit:contain;">
-            </div>
+<section class="testi" id="impact">
 
-            <div class="swiper-slide card-testi" style="display:flex; justify-content:center; align-items:center; height:250px;">
-                <img src="assets/img/ods10.png" alt="" style="width:180px; height:180px; object-fit:contain;">
+    <div class="container testi-wrapper">
+
+        <div class="col-heading" data-aos="fade-right">
+
+            <p class="label-testi">Território do Encontro</p>
+
+            <h1 class="heading-testi">Selo ODS</h1>
+
+            <p class="subheading-testi">
+                O grupo do projeto de extensão Território do Encontro possui
+                o selo ODS, que está relacionado aos Objetivos de Desenvolvimento
+                Sustentável da ONU. Esses objetivos são um conjunto de metas
+                globais criadas para promover um mundo mais justo, sustentável
+                e com melhor qualidade de vida para todos.
+            </p>
+
+            <p class="subheading-testi">
+                Nosso projeto busca se adequar e contribuir principalmente
+                com o ODS 4, que visa garantir uma educação de qualidade,
+                inclusiva e acessível, e com o ODS 10, que tem como foco
+                a redução das desigualdades sociais.
+            </p>
+
+        </div>
+
+        <div class="col-slider-testi" data-aos="fade-left">
+
+            <div class="swiper mySwiperTesti">
+
+                <div class="swiper-wrapper">
+
+                    <div class="swiper-slide card-testi" style="display:flex; justify-content:center; align-items:center; height:250px;">
+                        <img src="assets/img/seloods.svg" alt="Selo ODS" style="width:180px; height:180px; object-fit:contain;">
+                    </div>
+
+                    <div class="swiper-slide card-testi" style="display:flex; justify-content:center; align-items:center; height:250px;">
+                        <img src="assets/img/ods4.png" alt="ODS 4" style="width:180px; height:180px; object-fit:contain;">
+                    </div>
+
+                    <div class="swiper-slide card-testi" style="display:flex; justify-content:center; align-items:center; height:250px;">
+                        <img src="assets/img/ods10.png" alt="ODS 10" style="width:180px; height:180px; object-fit:contain;">
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
+
     </div>
-</div>
-    </section>
-    <!-- TESTI END -->
 
-    <!-- Banner2 -->
-    <!-- Footer -->
-    <footer class="footer" id="footer">
-        <div class="container footer-wrapper">
-            <div class="col-1-footer">
-               <img src="./assets/img/logo1.png" id="logofooter">
-                <div class="sosmed-icon">
-                </div>
-            </div>
-            <div class="col-2-footer">
-                <h3>Desenvolvedores</h3>
-                <ul>
-                    <li><a href="#">Cibeli Mathias</a></li>
-                    <li><a href="#">Maria Vitória</a></li>
-                </ul>
-            </div>
-            <div class="col-3-footer">
-                <h3>IFSP - São José dos Campos</h3>
-                <ul>
-                    <li><a href="#">Contato: (12) 3653-1943</a></li><br>
-                    <h3>Instagram</h3>
-                    
-                    <li><a href="https://www.instagram.com/territorio_doencontro?igsh=ZHY2cGIybHluNzl5">@territorio_doencontro</a></li>
-                    <li><a href="#"></a></li>
-                </ul>
-            </div>
-    </footer>
+</section>
 
-    <!-- AOS -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 3000
-        });
-    </script>
+<!-- RODAPÉ -->
 
-    <!-- Swiper JS -->
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-    <script src="assets/js/main.js"></script>
+<footer class="footer" id="footer">
+
+    <div class="container footer-wrapper">
+
+        <div class="col-1-footer">
+            <img src="./assets/img/logo1.png" id="logofooter" alt="Logo">
+            <div class="sosmed-icon"></div>
+        </div>
+
+        <div class="col-2-footer">
+
+            <h3>Desenvolvedores</h3>
+
+            <ul>
+                <li><a href="#">Cibeli Mathias</a></li>
+                <li><a href="#">Maria Vitória</a></li>
+            </ul>
+
+        </div>
+
+        <div class="col-3-footer">
+
+            <h3>IFSP - São José dos Campos</h3>
+
+            <ul>
+                <li><a href="#">Contato: (12) 3653-1943</a></li>
+                <br>
+                <h3>Instagram</h3>
+                <li>
+                    <a href="https://www.instagram.com/territorio_doencontro?igsh=ZHY2cGIybHluNzl5">
+                        @territorio_doencontro
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- SCRIPTS -->
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+<script>
+    AOS.init({
+        duration: 3000
+    });
+</script>
+
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+<script src="assets/js/main.js"></script>
+
 <script>
 
-const visitaEugenioSwiper = new Swiper(".visita-eugenio-swiper", {
+    const visitaEugenioSwiper = new Swiper(".visita-eugenio-swiper", {
 
-    loop: true,
+        loop: true,
 
-    slidesPerView: 1,
+        slidesPerView: 1,
 
-    spaceBetween: 0,
+        spaceBetween: 0,
 
-    speed: 700,
+        speed: 700,
 
-    autoplay: {
-        delay: 4000,
-        disableOnInteraction: false
-    },
+        autoplay: {
+            delay: 4000,
+            disableOnInteraction: false
+        },
 
-    navigation: {
-        nextEl: ".visita-eugenio-next",
-        prevEl: ".visita-eugenio-prev"
-    },
+        navigation: {
+            nextEl: ".visita-eugenio-next",
+            prevEl: ".visita-eugenio-prev"
+        },
 
-    pagination: {
-        el: ".visita-eugenio-pagination",
-        clickable: true
-    }
+        pagination: {
+            el: ".visita-eugenio-pagination",
+            clickable: true
+        }
 
-});
+    });
 
 </script>
-    
-</body>
 
+</body>
 </html>
